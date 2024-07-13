@@ -12,6 +12,15 @@
     <link rel=stylesheet type=text/css href=stylesheet/index.css />
     <link rel="license" href="LICENSE.md">
 
+    <script type=module src=./components/life/index.mjs></script>
+    <link rel=stylesheet href=./components/life/index.css />
+
+    <script type=module src=./components/settings/index.mjs></script>
+    <link rel=stylesheet href=./components/settings/index.css />
+
+    <script type=module src=./components/player/index.mjs></script>
+    <link rel=stylesheet href=./components/player/index.css />
+
     <script type="module" src="scripts/index.js"></script>
 </head>
 <body>
@@ -26,181 +35,22 @@
             </button>
         </header>
 
-        <section data-player=2 class="t-App__panel o-Player o-Player--opponent" data-main-colour="red">
-            <div class="o-Player__content">
-                <h2 class="o-Player__nameHeading">
-                    <span class="o-Player__name" data-component=name data-default="Opponent">Opponent</span>
-                </h2>
+        <lc-player
+            id=player-2
+            player-name="Opponent"
+            player-colour="red"
+            panel-rotation="180"
+            class="t-App__panel"
+        >
+        </lc-player>
 
-                <div class="o-Player__message" data-component=message hidden aria-life="polite">
-                </div>
-
-                <div class="m-Life">
-                    <span class="m-Life__value" data-component=life>20</span>
-                    <button
-                        hidden
-                        class="m-Life__button m-Life__button--decrease"
-                        type="button"
-                        data-step="-1"
-                        aria-label="Decreate life by one"
-                    >
-                        -
-                    </button>
-                    <button
-                        hidden
-                        class="m-Life__button m-Life__button--increase"
-                        type="button"
-                        data-step="+1"
-                        aria-label="Increase life by one"
-                    >
-                        +
-                    </button>
-                </div>
-
-                <button type=button class="o-Player__openSettings" data-component=settings-button>
-                    Settings
-                </button>
-
-                <section class="o-Settings" aria-label="Settings" hidden data-component="settings">
-                    <form>
-                        <input name="name" type="text" value="Opponent">
-
-                        <fieldset class="m-Options">
-                            <p class="m-Options__item">
-                                <label for=mainColour_white-2>
-                                    <input id=mainColour_white-2 name="mainColour" type=radio value="white" class="m-Options__checkbox">
-                                    <span class="m-Options__icon">☀️</span>
-                                    <span class="m-Options__label">White</span>
-                                </label>
-                            </p>
-                            <p class="m-Options__item">
-                                <label for=mainColour_blue-2>
-                                    <input id=mainColour_blue-2 name="mainColour" type=radio value="blue" class="m-Options__checkbox">
-                                    <span class="m-Options__icon">💧</span>
-                                    <span class="m-Options__label">Blue</span>
-                                </label>
-                            </p>
-                            <p class="m-Options__item">
-                                <label for=mainColour_black-2>
-                                    <input id=mainColour_black-2 name="mainColour" type=radio value="black" class="m-Options__checkbox">
-                                    <span class="m-Options__icon">💀</span>
-                                    <span class="m-Options__label">Black</span>
-                                </label>
-                            </p>
-                            <p class="m-Options__item">
-                                <label for=mainColour_red-2>
-                                    <input id=mainColour_red-2 name="mainColour" type=radio value="red" class="m-Options__checkbox" checked>
-                                    <span class="m-Options__icon">🔥</span>
-                                    <span class="m-Options__label">Red</span>
-                                </label>
-                            </p>
-                            <p class="m-Options__item">
-                                <label for=mainColour_green-2>
-                                    <input id=mainColour_green-2 name="mainColour" type=radio value="green" class="m-Options__checkbox">
-                                    <span class="m-Options__icon">🌳</span>
-                                    <span class="m-Options__label">Green</span>
-                                </label>
-                            </p>
-                            <p class="m-Options__item">
-                                <label for=mainColour_grey-2>
-                                    <input id=mainColour_grey-2 name="mainColour" type=radio value="grey" class="m-Options__checkbox">
-                                    <span class="m-Options__icon">🤖</span>
-                                    <span class="m-Options__label">Colourless</span>
-                                </label>
-                            </p>
-                        </fieldset>
-                    </form>
-                </section>
-            </div>
-        </section>
-
-        <section data-player=1 class="t-App__panel o-Player" data-main-colour="black">
-            <div class="o-Player__content">
-                <h2 class="o-Player__nameHeading">
-                    <span class="o-Player__name" data-component=name data-default="Me">Me</span>
-                </h2>
-
-                <div class="o-Player__message" data-component=message hidden aria-life="polite">
-                </div>
-
-                <div class="m-Life">
-                    <span class="m-Life__value" data-component=life>20</span>
-                    <button
-                        hidden
-                        class="m-Life__button m-Life__button--decrease"
-                        type="button"
-                        data-step="-1"
-                        aria-label="Decreate life by one"
-                    >
-                        -
-                    </button>
-                    <button
-                        hidden
-                        class="m-Life__button m-Life__button--increase"
-                        type="button"
-                        data-step="+1"
-                        aria-label="Increase life by one"
-                    >
-                        +
-                    </button>
-                </div>
-
-                <button type=button class="o-Player__openSettings" data-component=settings-button>
-                    Settings
-                </button>
-
-                <section class="o-Settings" aria-label="Settings" hidden data-component="settings">
-                    <form>
-                        <input name="name" type="text" value="Me">
-
-                        <fieldset class="m-Options">
-                            <p class="m-Options__item">
-                                <label for=mainColour_white>
-                                    <input id=mainColour_white name="mainColour" type=radio value="white" class="m-Options__checkbox">
-                                    <span class="m-Options__icon">☀️</span>
-                                    <span class="m-Options__label">White</span>
-                                </label>
-                            </p>
-                            <p class="m-Options__item">
-                                <label for=mainColour_blue>
-                                    <input id=mainColour_blue name="mainColour" type=radio value="blue" class="m-Options__checkbox">
-                                    <span class="m-Options__icon">💧</span>
-                                    <span class="m-Options__label">Blue</span>
-                                </label>
-                            </p>
-                            <p class="m-Options__item">
-                                <label for=mainColour_black>
-                                    <input id=mainColour_black name="mainColour" type=radio value="black" class="m-Options__checkbox" checked>
-                                    <span class="m-Options__icon">💀</span>
-                                    <span class="m-Options__label">Black</span>
-                                </label>
-                            </p>
-                            <p class="m-Options__item">
-                                <label for=mainColour_red>
-                                    <input id=mainColour_red name="mainColour" type=radio value="red" class="m-Options__checkbox">
-                                    <span class="m-Options__icon">🔥</span>
-                                    <span class="m-Options__label">Red</span>
-                                </label>
-                            </p>
-                            <p class="m-Options__item">
-                                <label for=mainColour_green>
-                                    <input id=mainColour_green name="mainColour" type=radio value="green" class="m-Options__checkbox">
-                                    <span class="m-Options__icon">🌳</span>
-                                    <span class="m-Options__label">Green</span>
-                                </label>
-                            </p>
-                            <p class="m-Options__item">
-                                <label for=mainColour_grey>
-                                    <input id=mainColour_grey name="mainColour" type=radio value="grey" class="m-Options__checkbox">
-                                    <span class="m-Options__icon">🤖</span>
-                                    <span class="m-Options__label">Colourless</span>
-                                </label>
-                            </p>
-                        </fieldset>
-                    </form>
-                </section>
-            </div>
-        </section>
+        <lc-player
+            id=player-1
+            player-name="Me"
+            player-colour="black"
+            class="t-App__panel"
+        >
+        </lc-player>
     </main>
 
 </body>
